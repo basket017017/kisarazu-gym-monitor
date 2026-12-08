@@ -11,21 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Send test notification
-        env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: |
-          test -n "$NTFY_TOPIC"
-          curl --fail --silent --show-error \
-            --max-time 30 \
-            -H "Title: Brians Gym Monitor" \
-            -d "体育館の通知テスト成功！" \
-            "https://ntfy.sh/$NTFY_TOPIC" > /dev/null
-
-      - name: Check reservation website
+      - name: Check top page
         run: |
           curl --fail --silent --show-error \
             --location --max-time 30 \
+            --write-out "\nHTTP status: %{http_code}\n" \
             -o page.html \
-            https://p-kashikan.jp/kisarazu-city/SrchStj
-          echo "Website connection successful"
+            https://p-kashikan.jp/kisarazu-city/
